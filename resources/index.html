@@ -296,7 +296,9 @@ src="https://www.facebook.com/tr?id=1276851254555253&ev=PageView&noscript=1"
     .res-types a{color:var(--olive-dark);text-decoration:underline;text-underline-offset:3px}
     @media(max-width:760px){.res-grid{grid-template-columns:1fr}}
     .res-story{max-width:680px;margin:0 0 1.2rem}
-    .res-story p + p{margin-top:.6rem}
+    .res-story p + p,.res-story-more p{margin-top:.6rem}
+    .res-story-toggle{display:none;margin-top:.7rem;padding:0;background:none;border:0;font:inherit;font-size:.9rem;color:var(--olive-dark);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    @media(max-width:640px){.res-story .res-story-more{display:none}.res-story.open .res-story-more{display:block}.res-story-toggle{display:inline-block}.res-story>span+p:not(.res-story-more),.res-story>span+.res-story-more+p{margin-top:0}}
     .res-jumps-label{margin-top:1.8rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
     .res-jumps-label + .res-jumps{margin-top:.7rem}
     .res-more{margin:.7rem 0}
@@ -353,7 +355,7 @@ src="https://www.facebook.com/tr?id=1276851254555253&ev=PageView&noscript=1"
       <div class="wrap">
         <p class="eyebrow">The Wilson County Pregnancy and Postpartum Guide</p>
         <h1>Find pregnancy and postpartum support in Wilson County and across Middle Tennessee.</h1>
-        <div class="res-note res-story"><span>From Rachel</span><p>My work as a doula started with supporting friends who didn&#x27;t have local support. One was in Alabama while I was in Maryland, so I flew to her and gave two weeks of postpartum care.</p><p>Then I moved to Tennessee at 38 weeks pregnant. A complication kept me mostly homebound for the next four to six months. I knew no one and nothing.</p><p>When I started Amana two years ago, my heart was to serve mothers who needed other mothers.</p><p>My prayer is that this guide gives another mother a starting point, so she knows she is not alone and that resources are here for her.</p></div>
+        <div class="res-note res-story"><span>From Rachel</span><p class="res-story-more">My work as a doula started with supporting friends who didn&#x27;t have local support. One was in Alabama while I was in Maryland, so I flew to her and gave two weeks of postpartum care.</p><p>Then I moved to Tennessee at 38 weeks pregnant. A complication kept me mostly homebound for the next four to six months. I knew no one and nothing.</p><p class="res-story-more">When I started Amana two years ago, my heart was to serve mothers who needed other mothers.</p><p class="res-story-more">My prayer is that this guide gives another mother a starting point, so she knows she is not alone and that resources are here for her.</p><button class="res-story-toggle" type="button" aria-expanded="false" >Read my story</button></div>
         <p class="lead">More than 50 local listings, from midwives to free baby supplies, across Wilson County and greater Nashville. Look for my notes on the ones I personally recommend.</p>
         <p class="res-jumps-label">Start with what you need</p>
         <div class="res-jumps"><a class="res-jump" href="#birth">Choosing your care provider</a><a class="res-jump" href="#classes">I&#x27;m preparing for birth</a><a class="res-jump" href="#doulas">I want a doula by my side</a><a class="res-jump" href="#body">My body needs care</a><a class="res-jump" href="#feeding">I need help with breastfeeding</a><a class="res-jump" href="#gather">I need other moms around me</a><a class="res-jump" href="#basics">I need help covering everyday necessities</a><a class="res-jump" href="#hard">This season feels heavy</a></div>
@@ -1108,6 +1110,7 @@ src="https://www.facebook.com/tr?id=1276851254555253&ev=PageView&noscript=1"
     const toggle=document.querySelector('.mobile-toggle');const panel=document.querySelector('.mobile-panel');
     if(toggle&&panel){toggle.addEventListener('click',()=>{const open=panel.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false')});panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{panel.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));}
     const reveals=document.querySelectorAll('.reveal');const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});reveals.forEach(el=>observer.observe(el));
+    const st=document.querySelector('.res-story-toggle');if(st){st.addEventListener('click',()=>{const n=st.closest('.res-story');const o=n.classList.toggle('open');st.setAttribute('aria-expanded',o?'true':'false');st.textContent=o?'Show less':'Read my story'})}
     document.querySelectorAll('a[href="#signup"]').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector('.res-signup-box');if(d)d.open=true}));
   </script>
 </body>
